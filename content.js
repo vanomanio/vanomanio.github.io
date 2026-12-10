@@ -39,6 +39,7 @@ window.SITE = {
     {cat:"ai", title:"Luvain VSL · Carla, Hook A",          youtube:"https://youtu.be/Lsn3Icvn14U", adLibrary:"https://www.facebook.com/ads/library/?id=2273893873154944"},
 
     /* ---------- UGC and direct response ---------- */
+    {cat:"ugc", title:"Uvola · Spec ad (test project), Hook 1", youtube:"https://www.youtube.com/watch?v=CIvlm8rk5B4"},
     {cat:"ugc", title:"Luvain Halloween · Hook C",                   youtube:"https://youtu.be/-R5teS0g6s8", adLibrary:"https://www.facebook.com/ads/library/?id=2361518324661776"},
     {cat:"ugc", title:"UGC ad · Hook 1",                             youtube:"https://youtu.be/ABIrofijWwY", adLibrary:"https://www.facebook.com/ads/library/?id=1472851708057845"},
     {cat:"ugc", title:"UGC ad · Hook 2",                             youtube:"https://youtu.be/cML3pCaqBOg", adLibrary:"https://www.facebook.com/ads/library/?id=1472851708057845"},
