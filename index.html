@@ -80,7 +80,7 @@ a{color:inherit}
 .stats div{border-top:2px solid var(--line);padding-top:12px}
 .stats b{display:block;font:400 clamp(34px,4vw,48px)/1 Anton,Impact,sans-serif}
 .stats span{font-size:14px;color:var(--soft)}
-.phone{position:relative;width:min(100%,340px);margin-inline:auto;aspect-ratio:9/16;border-radius:38px;background:#000;border:10px solid #1f1c18;box-shadow:0 0 0 1px #3a3530,0 40px 80px -20px rgba(0,0,0,.8),0 0 120px -30px rgba(255,59,47,.45)}
+.phone{position:relative;transition:transform .4s cubic-bezier(.2,.8,.2,1);width:min(100%,340px);margin-inline:auto;aspect-ratio:9/16;border-radius:38px;background:#000;border:10px solid #1f1c18;box-shadow:0 0 0 1px #3a3530,0 40px 80px -20px rgba(0,0,0,.8),0 0 120px -30px rgba(255,59,47,.45)}
 .phone::before{content:"";position:absolute;top:8px;left:50%;translate:-50% 0;width:34%;height:22px;border-radius:12px;background:#000;z-index:3}
 .screen{position:absolute;inset:0;border-radius:28px;overflow:hidden;background:linear-gradient(170deg,#f0c19d,#a8694a 55%,#3b2219)}
 .screen svg{position:absolute;inset:0;width:100%;height:100%}
@@ -200,8 +200,28 @@ a{color:inherit}
 .tag{position:absolute;top:10px;left:10px;z-index:3;font-size:13px;font-weight:700;background:rgba(15,14,12,.82);padding:4px 9px;border-radius:6px}
 .card h4{margin:0;font-size:16px;line-height:1.35}
 .by{margin:-6px 0 0;font-size:14px;color:var(--soft)}
-.grp:not(.open) .card.more{display:none}
+.grp:not(.expanded) .card.more{display:none}
 .all{margin-top:22px}
+.frame{transform-style:preserve-3d;will-change:transform}
+.frame .pv{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .35s}
+.frame .pv.on{opacity:1}
+.card.pvon .open span,.card.pvon .tag{opacity:0;transition:opacity .2s}
+.fine .frame,.fine .frame *{cursor:none}
+#cur{position:fixed;left:0;top:0;z-index:50;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--red);color:#fff;font:800 14px Inter,sans-serif;display:grid;place-items:center;pointer-events:none;transform:scale(0);transition:transform .2s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 30px rgba(255,59,47,.45)}
+#cur.on{transform:scale(1)}
+.swipe{display:none;font-size:13px;color:var(--mute);margin:-8px 0 12px}
+@media(max-width:700px){
+ .grid,.grid.wide{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1 * max(5vw,16px));padding:4px max(5vw,16px) 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .grid::-webkit-scrollbar{display:none}
+ .grid>.card{flex:0 0 min(62vw,260px);scroll-snap-align:start}
+ .grid.wide>.card{flex:0 0 min(84vw,420px)}
+ .grp .card.more{display:flex!important}
+ .all{display:none}
+ .swipe{display:block}
+ .frame .cov b{font-size:22px}
+}
+@media(min-width:701px) and (max-width:1100px){.grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}.grid.wide{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}}
+
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid.wide{grid-template-columns:1fr}.frame .cov b{font-size:19px}.btns .btn{font-size:13px;padding:8px 10px}}
 </style>
@@ -397,73 +417,24 @@ dialog.v .vbox{aspect-ratio:9/16;max-height:82vh;margin-inline:auto}
 .vfoot a{font-size:14px;color:var(--soft)}
 </style>
 <footer><div class="wrap"><span>© <span id="yr">2026</span> Van Omanio · Video editor, Philippines</span><a href="#top" style="text-decoration:none">Back to top ↑</a></div></footer>
+<div id="cur" aria-hidden="true">Play</div>
 <dialog id="dlg" aria-label="Video player"><button class="vx" id="vx" aria-label="Close video">×</button><div class="vbox" id="vbox"></div><div class="vfoot"><b id="vt"></b><a id="vl" target="_blank" rel="noopener">Not playing? Watch on YouTube ↗</a></div></dialog>
 
+<script src="content.js"></script>
 <script>
 {
-/* ================= EDIT YOUR CONTENT HERE =================
+/* ================= Videos live in content.js; edit them there =================
    yt   = YouTube video ID (after watch?v= or youtu.be/). Leave "" until you have it.
    ad   = Meta Ad Library ID (the number after ?id=). Leave "" if none.
    link = open this URL instead of playing on the page (public long-form videos, client pages).
    featured = the YouTube ID that plays in the hero phone. */
-const featured="lgllBFt4Oag";
-const work=[
- {key:"ai",label:"AI drama",title:"AI drama and animation ads",note:"Story-driven ads for Luvain, built with AI video, voice and music.",color:"#7a5cff",items:[
-  {t:"Luvain VSL · Elena Rocco “Memoria”",yt:"lgllBFt4Oag",ad:"4511044702442701"},
-  {t:"Luvain VSL · Carla, Hook A",yt:"Lsn3Icvn14U",ad:"2273893873154944"},
-  {t:"Luvain Halloween · Hook C",yt:"-R5teS0g6s8",ad:"2361518324661776"}]},
- {key:"ugc",label:"UGC",title:"UGC and direct-response ads",note:"Creator footage cut for the scroll, with hook variants for testing.",color:"#19b3a6",items:[
-  {t:"UGC ad · Hook 1",yt:"ABIrofijWwY",ad:"1472851708057845"},
-  {t:"UGC ad · Hook 2",yt:"cML3pCaqBOg",ad:"1472851708057845"},
-  {t:"UGC ad · Hook 3",yt:"jyqld7SDl8c",ad:"2195707751367732"},
-  {t:"Tinnitus supplement · Research discovery angle",yt:"V_Dj8LRwieM",ad:"1468781741854717"},
-  {t:"Tinnitus supplement · Expert advice angle",yt:"fbA3FEf3I0U",ad:"895573236899224"},
-  {t:"Astaxanthin VSL · Hook A",yt:"TJYk8hXIOQ8",ad:"1470636234988062"}]},
- {key:"app",label:"App ads",title:"AppLovin app ads",note:"Fast, native-feeling health app ads with a new hook for every angle.",color:"#f5c400",items:[
-  {t:"Nerve pain app · Soothing cream hook",yt:"zNIRqyvm5tI"},
-  {t:"Nerve pain app · Pins and needles hook",yt:"j0EOQmuWXis"},
-  {t:"Nerve pain app · Frying pan hook",yt:"j_UbneZha60"},
-  {t:"Nerve pain app · Talking head",yt:"JgARtm5eY7M"},
-  {t:"Knee pain app · Electric muscle hook",yt:"ix_wVl0x2zo"},
-  {t:"Knee pain app · Floating bag squeeze",yt:"AtUj9vCw5jE"},
-  {t:"Hormone balance product",yt:"hs2WFGjMqPE"},
-  {t:"POV angle",yt:"H9byZV4pvIk"}]},
- {key:"lead",label:"AI avatars and lead-gen",title:"AI avatar and lead-gen ads",note:"Finance and B2B lead-gen ads for brokers and investors, many with AI presenters.",color:"#6fd6cc",items:[
-  {t:"Brokers · Script 1, avatar 1",yt:"b-b8SQ6P4IQ"},
-  {t:"Brokers · Script 1, avatar 2",yt:"jztjP2xPQfg"},
-  {t:"Brokers · Script 1, avatar 3",yt:"AyecgJYHyHA"},
-  {t:"Brokers · Script 2",yt:"Yx7r0zNOwAs"},
-  {t:"Brokers · Script 3",yt:"c-1nAQ3Jr6s"},
-  {t:"Brokers · Script 4",yt:"LU5T70H4Ogk"},
-  {t:"Investors · Vid 60, Hook 2 · AI video",yt:"_5VVH5QMoY4"},
-  {t:"Investors · Vid 13, Script 3 · AI video",yt:"ncBsN4SGvEc"},
-  {t:"Investors · Vid 15, Script 3",yt:"_sk25KF0UvI"},
-  {t:"Investors · Vid 01, Hook 2 · AI video",yt:"Oqe2z-cba_M"},
-  {t:"Investors · Vid 14, Script 2",yt:"iBn4hJy-vUQ"},
-  {t:"SMSF · Vid 014, Hook 4",yt:"8f6MqR21dVw"},
-  {t:"SMSF · Hook 1, Script 2",yt:"eBzCvZDHU0o"},
-  {t:"SMSF structure · Vid 52, Hook 3 · AI video",yt:"-jRfJlnCG9g"},
-  {t:"Retirement readiness review · Ad 111",yt:"drtA9PtslgE"}]},
- {key:"yt",label:"YouTube",title:"YouTube long-form",note:"Full edits for creator channels. Opens on YouTube.",color:"#ff3b2f",wide:true,items:[
-  {t:"Dumb Facts videos are making $10k+/month, so copy them with AI",by:"Julian Sage",yt:"AKt_vCIf4Xc",link:"https://www.youtube.com/watch?v=AKt_vCIf4Xc",len:"9:53"},
-  {t:"This Is Why You're Not Posting (It's Not Motivation)",by:"Taking Action Online",yt:"oIRdG4x0ZNU",link:"https://www.youtube.com/watch?v=oIRdG4x0ZNU"},
-  {t:"Stop Watching “Make Money Online” Videos, Start Doing This",by:"Taking Action Online",yt:"XML_6zmEHV4",link:"https://www.youtube.com/watch?v=XML_6zmEHV4"},
-  {t:"I Kept Falling For Shiny Objects But Then I Learned The Truth",by:"Taking Action Online",yt:"iMDuyLhLfhk",link:"https://www.youtube.com/watch?v=iMDuyLhLfhk"},
-  {t:"This Is Why Internet Gurus Will Always Win",by:"Taking Action Online",yt:"zVpegQVREr8",link:"https://www.youtube.com/watch?v=zVpegQVREr8"},
-  {t:"VSL for Marketing Nerd VIP training",by:"Marketing Nerd Show",link:"https://growjamiethemarketingnerd.com/viptraining-accepted/",len:"VSL"}]},
- {key:"shorts",label:"Shorts",title:"YouTube Shorts",note:"Short-form edits for creator channels.",color:"#ff3b2f",items:[
-  {t:"Heaven or Hell?",by:"gellydog",yt:"sHdKseqpgak"},
-  {t:"The puppy has a slime in his diaper!",by:"gellydog",yt:"UgpfTwoaCoM"},
-  {t:"Pre-Marriage Advice for Men",by:"Pod-Media",yt:"aSbYls3DBXA"},
-  {t:"Do you think I'm a good sister?",by:"Pod-Media",yt:"hB0Uur1prsQ"},
-  {t:"How I became a copywriter and earned $45",by:"Marketing Nerd Show",yt:"2RmfIZh9kak"},
-  {t:"Master copywriting with a strategic approach",by:"Marketing Nerd Show",yt:"JE7wbU-4mao"}]}
-];
-const hookSets=[
- {name:"UGC ad · 3 hooks",color:"#19b3a6",hooks:[{t:"Hook 1",d:"Same body, opening A",yt:"ABIrofijWwY",ad:"1472851708057845"},{t:"Hook 2",d:"Same body, opening B",yt:"cML3pCaqBOg",ad:"1472851708057845"},{t:"Hook 3",d:"Same body, opening C",yt:"jyqld7SDl8c",ad:"2195707751367732"}]},
- {name:"App ad · 3 hooks",color:"#f5c400",hooks:[{t:"Hook 1",d:"Soothing cream",yt:"zNIRqyvm5tI"},{t:"Hook 2",d:"Pins and needles",yt:"j0EOQmuWXis"},{t:"Hook 3",d:"Frying pan",yt:"j_UbneZha60"}]},
- {name:"Same script · 3 AI avatars",color:"#7a5cff",hooks:[{t:"Avatar 1",d:"Brokers ad, script 1",yt:"b-b8SQ6P4IQ"},{t:"Avatar 2",d:"Brokers ad, script 1",yt:"jztjP2xPQfg"},{t:"Avatar 3",d:"Brokers ad, script 1",yt:"AyecgJYHyHA"}]}
-];
+const SITE=window.SITE||{CATEGORIES:[],VIDEOS:[],HOOK_LAB:[]};
+const ytId=u=>{u=String(u||"").trim();const m=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:"")};
+const adIdOf=u=>{const m=String(u||"").match(/(\d{6,})/);return m?m[1]:""};
+const featured=ytId(SITE.featured),featuredTitle=SITE.featuredTitle||"Featured ad";
+const toItem=v=>{const yt=ytId(v.youtube);return {t:v.title||"",by:v.by||"",yt,ad:adIdOf(v.adLibrary),len:v.len||"",link:v.link||(v.openOnYouTube&&yt?"https://www.youtube.com/watch?v="+yt:"")}};
+const work=SITE.CATEGORIES.map(c=>({...c,items:SITE.VIDEOS.filter(v=>v.cat===c.key).map(toItem)})).filter(g=>g.items.length);
+const hookSets=SITE.HOOK_LAB.map(s=>({name:s.name,color:s.color,hooks:s.hooks.map(h=>({t:h.title,d:h.note||"",yt:ytId(h.youtube),ad:adIdOf(h.adLibrary)}))}));
 const names=[["Julian Sage","https://www.youtube.com/@juliansage"],["Marketing Nerd Show","https://www.youtube.com/@JamieDoer"],["gellydog","https://www.youtube.com/@gellydog"],["Pod-Media","https://www.youtube.com/@pod-mediaYT"],["Taking Action Online","https://www.youtube.com/@takingactiononline"],["Valher Media","https://valhermedia.com/"],["Luvain","https://luvain.it/"]];
 const services=[
  ["#19b3a6","UGC ads","Creator footage turned into scroll-stopping ads with punchy captions and multiple hooks.",["Premiere Pro","CapCut","Hook variants"]],
@@ -515,7 +486,7 @@ dlg.addEventListener('close',()=>{$('vbox').innerHTML=''});
 
 /* hero phone */
 if(okId(featured)){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;$('heroScreen').insertAdjacentHTML('beforeend',(rm?`<img alt="" src="${thumb(featured)}" style="z-index:3">`:`<iframe style="z-index:3;pointer-events:none;transform:scale(1.02)" src="https://www.youtube-nocookie.com/embed/${featured}?autoplay=1&mute=1&loop=1&playlist=${featured}&controls=0&rel=0&playsinline=1&modestbranding=1" title="Featured ad preview" allow="autoplay; encrypted-media" tabindex="-1"></iframe>`)+`<button class="btn red sm" type="button" id="snd" style="position:absolute;z-index:5;left:50%;bottom:28px;translate:-50% 0;white-space:nowrap">▶ Watch with sound</button>`);
- $('snd').addEventListener('click',()=>play(featured,'Luvain VSL · Elena Rocco “Memoria”',true));}
+ $('snd').addEventListener('click',()=>play(featured,featuredTitle,true));}
 
 /* hook lab */
 let setI=0,hookI=0,live=false;
@@ -544,10 +515,10 @@ function card(g,it,gi,ii){
   :it.link?`<a class="open" href="${esc(it.link)}" target="_blank" rel="noopener" aria-label="Open ${esc(it.t)}"><span></span></a>`:'';
  const b=[it.ad?`<a class="btn fb sm" href="${adUrl(it.ad)}" target="_blank" rel="noopener">View in Ad Library ↗</a>`:'',
   it.link?`<a class="btn sm" href="${esc(it.link)}" target="_blank" rel="noopener">${/youtu/.test(it.link)?'Watch on YouTube ↗':'Open page ↗'}</a>`:''].join('');
- return `<div class="card${ii>=LIMIT?' more':''}"><div class="frame"><span class="tag">${esc(it.len||g.label)}</span>${media}${opener}</div><h4>${esc(it.t)}</h4>${it.by?`<p class="by">${esc(it.by)}</p>`:''}${b?`<div class="btns">${b}</div>`:''}</div>`;
+ return `<div class="card${ii>=LIMIT?' more':''}" data-yt="${id}" data-kind="${it.link?'Open':'Play'}"><div class="frame"><span class="tag">${esc(it.len||g.label)}</span>${media}${opener}</div><h4>${esc(it.t)}</h4>${it.by?`<p class="by">${esc(it.by)}</p>`:''}${b?`<div class="btns">${b}</div>`:''}</div>`;
 }
-$('groups').innerHTML=work.map((g,gi)=>`<div class="grp" data-k="${g.key}"><h3>${esc(g.title)}</h3><p>${esc(g.note)}</p><div class="grid${g.wide?' wide':''}">${g.items.map((it,ii)=>card(g,it,gi,ii)).join('')}</div>${g.items.length>LIMIT?`<button class="btn sm all" type="button">Show all ${g.items.length}</button>`:''}</div>`).join('');
-$('groups').addEventListener('click',e=>{const m=e.target.closest('button.all');if(m){const g=m.parentElement;g.classList.toggle('open');m.textContent=g.classList.contains('open')?'Show fewer':'Show all '+g.querySelectorAll('.card').length;return}const b=e.target.closest('button.open');if(!b)return;const g=work[b.dataset.g],it=g.items[b.dataset.i];play(it.yt,it.t,!g.wide)});
+$('groups').innerHTML=work.map((g,gi)=>`<div class="grp" data-k="${g.key}"><h3>${esc(g.title)}</h3><p>${esc(g.note)}</p><p class="swipe">Swipe for all ${g.items.length} →</p><div class="grid${g.wide?' wide':''}">${g.items.map((it,ii)=>card(g,it,gi,ii)).join('')}</div>${g.items.length>LIMIT?`<button class="btn sm all" type="button">Show all ${g.items.length}</button>`:''}</div>`).join('');
+$('groups').addEventListener('click',e=>{const m=e.target.closest('button.all');if(m){const g=m.parentElement;g.classList.toggle('expanded');m.textContent=g.classList.contains('expanded')?'Show fewer':'Show all '+g.querySelectorAll('.card').length;return}const b=e.target.closest('button.open');if(!b)return;const g=work[b.dataset.g],it=g.items[b.dataset.i];play(it.yt,it.t,!g.wide)});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  $('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
  document.querySelectorAll('.grp').forEach(g=>g.hidden=b.dataset.f!=='all'&&g.dataset.k!==b.dataset.f)});
@@ -593,6 +564,34 @@ function brief(){
 $('brief').addEventListener('submit',e=>e.preventDefault());
 $('copy').addEventListener('click',async()=>{const b=$('copy');try{await navigator.clipboard.writeText(brief());b.textContent='Copied ✓'}catch(_){b.textContent='Select the text above to copy'}setTimeout(()=>b.textContent='Copy brief',2200)});
 brief();
+
+
+/* ---------- desktop interactions: hover preview, play cursor, tilt ---------- */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
+if(fine&&!reduce){
+ document.documentElement.classList.add('fine');
+ const cur=$('cur');let cx=0,cy=0,tx=0,ty=0,curRaf=0;
+ const moveCur=()=>{cx+=(tx-cx)*.35;cy+=(ty-cy)*.35;cur.style.translate=`${cx}px ${cy}px`;curRaf=Math.abs(tx-cx)+Math.abs(ty-cy)>.5?requestAnimationFrame(moveCur):0};
+ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;if(!curRaf)curRaf=requestAnimationFrame(moveCur)},{passive:true});
+ let pvCard=null,pvT=0;
+ const stopPv=()=>{clearTimeout(pvT);if(pvCard){pvCard.classList.remove('pvon');pvCard.querySelector('.pv')?.remove();const f=pvCard.querySelector('.frame');f.style.transform='';pvCard=null}};
+ const groupsEl2=$('groups');
+ groupsEl2.addEventListener('pointerover',e=>{const fr=e.target.closest('.frame');if(!fr){return}const c=fr.closest('.card');
+  cur.textContent=c.dataset.kind||'Play';cur.classList.add('on');
+  if(c===pvCard)return;stopPv();pvCard=c;const id=c.dataset.yt;if(!id)return;
+  pvT=setTimeout(()=>{if(pvCard!==c)return;fr.insertAdjacentHTML('beforeend',`<iframe class="pv" tabindex="-1" aria-hidden="true" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${id}&playsinline=1&modestbranding=1&rel=0&iv_load_policy=3" allow="autoplay; encrypted-media"></iframe>`);
+   const pv=fr.querySelector('.pv');pv.addEventListener('load',()=>setTimeout(()=>{pv.classList.add('on');c.classList.add('pvon')},350))},380)});
+ groupsEl2.addEventListener('pointermove',e=>{const fr=e.target.closest('.frame');if(!fr)return;const r=fr.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  fr.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`});
+ groupsEl2.addEventListener('pointerout',e=>{const fr=e.target.closest('.frame');if(fr&&!fr.contains(e.relatedTarget)){cur.classList.remove('on');stopPv()}});
+ /* hero phone follows the pointer */
+ const hp=$('heroPhone'),hero=document.querySelector('.hero');
+ hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;hp.style.transform=`perspective(1200px) rotateY(${x*-10}deg) rotateX(${y*6}deg)`});
+ hero.addEventListener('pointerleave',()=>{hp.style.transform=''});
+ /* hook lab phone cursor */
+ const lab=$('labScreen');lab.addEventListener('pointerenter',()=>{if(lab.querySelector('.bigplay')){cur.textContent='Play';cur.classList.add('on')}});lab.addEventListener('pointerleave',()=>cur.classList.remove('on'));
+}
 
 /* scroll timecode */
 const pad=n=>String(n).padStart(2,'0');
