@@ -128,7 +128,10 @@ a{color:inherit}
 </div></section>
 
 <style>
-.marq{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:16px 0}
+.marq{display:flex;align-items:center;border-block:1px solid var(--line);background:var(--bg2);overflow:hidden}
+.mlab{flex:none;position:relative;z-index:1;width:18em;padding:16px 28px 16px max(5vw,16px);background:var(--bg2);font-size:14px;font-weight:600;line-height:1.35;color:var(--soft);box-shadow:24px 0 24px var(--bg2)}
+.mtrack{flex:1;overflow:hidden;padding:16px 0}
+@media(max-width:700px){.marq{display:block}.mlab{max-width:none;padding:14px max(5vw,16px) 0;box-shadow:none}.mtrack{padding:10px 0 14px}}
 .marq .row{display:flex;gap:48px;width:max-content;animation:mq 40s linear infinite}
 .marq:hover .row{animation-play-state:paused}
 .marq a{font:400 clamp(22px,2.6vw,32px)/1 Anton,Impact,sans-serif;color:#cfc9c0;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:48px}
@@ -136,7 +139,7 @@ a{color:inherit}
 .marq a:hover{color:#fff}
 @keyframes mq{to{transform:translateX(-50%)}}
 </style>
-<div class="marq" aria-label="Channels and brands I've worked with"><div class="row" id="marq"></div></div>
+<div class="marq"><p class="mlab" id="mlab" style="margin:0">Brands, agencies and creators I've edited for</p><div class="mtrack" aria-labelledby="mlab"><div class="row" id="marq"></div></div></div>
 
 <style>
 #hooks{background:var(--bg)}
