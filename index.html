@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Van Omanio portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for a DTC video editor who cuts UGC ads, short-form VSLs, story ads and AI-generated visuals. The first screen looks like a video editing timeline with clip tracks, captions, voiceover and music lanes and a moving playhead. Sections cover about, formats, skills, toolkit, workflow and contact. Also known as a freelancer portfolio, video editor resume site or creative CV.">
+<meta name="claude:search" content="A personal portfolio website for a DTC video editor who cuts UGC ads, short-form VSLs, story ads and AI-generated visuals. The first screen looks like a video editing timeline with clip tracks, captions, voiceover and music lanes and a moving playhead. Sections cover selected work with playable videos and Meta Ad Library links, about, formats, skills, toolkit, workflow and contact. Also known as a freelancer portfolio, video editor resume site or creative CV.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -43,7 +43,7 @@ nav ul a:hover,nav ul a:focus-visible{color:#fff}
 </style>
 <nav><div class="wrap">
   <a class="logo" href="#top"><span class="rec"></span>Van Omanio</a>
-  <ul><li><a href="#about">About</a></li><li><a href="#formats">What I make</a></li><li><a href="#skills">Skills</a></li><li><a href="#workflow">Workflow</a></li><li><a href="#contact">Contact</a></li></ul>
+  <ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#formats">What I make</a></li><li><a href="#skills">Skills</a></li><li><a href="#workflow">Workflow</a></li><li><a href="#contact">Contact</a></li></ul>
 </div></nav>
 
 <style>
@@ -84,7 +84,7 @@ nav ul a:hover,nav ul a:focus-visible{color:#fff}
     <div>
       <p>I cut DTC ads and YouTube content that hold attention: UGC, short-form VSLs, drama and story ads, and stylised AI visuals. 6+ years editing, based in the Philippines.</p>
       <div class="facts"><b><i></i>Open to work</b><b>Full time · 40 h/week</b><b>Paid social + YouTube</b></div>
-      <a class="cta" href="#contact">Hire me →</a>
+      <a class="cta" href="#work">See my work →</a>
     </div>
   </div>
   <div class="tl" aria-label="Illustration of an ad being edited on a timeline">
@@ -100,6 +100,64 @@ nav ul a:hover,nav ul a:focus-visible{color:#fff}
     </div>
   </div>
 </div></header>
+
+<style>
+#work{background:var(--bg)}
+.whead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px;margin-bottom:24px}
+.whead p{margin:0;color:var(--soft);max-width:40em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{font:600 15px Inter,sans-serif;padding:10px 16px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.grp{margin-top:36px}
+.grp h3{font-size:20px;margin:0 0 4px}
+.grp>p{margin:0 0 16px;color:var(--soft);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{display:flex;flex-direction:column;gap:10px}
+.frame{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#141210;border:4px solid #141210}
+.wide .frame{aspect-ratio:16/9;border-radius:12px}
+.frame img,.frame iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.play{position:absolute;inset:0;display:grid;place-items:center;background:none;border:0;cursor:pointer;padding:0}
+.play span{width:64px;height:64px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.play span::after{content:"";margin-left:5px;border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.play:focus-visible span{outline:3px solid #fff;outline-offset:3px}
+.cover{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:16px;color:#fff;background:linear-gradient(170deg,#2b2620 0%,#141210 70%)}
+.cover.ai{background:radial-gradient(circle at 70% 25%,#7a5cff 0,#2a1d63 45%,#141210 80%)}
+.cover.ugc{background:radial-gradient(circle at 30% 25%,#19b3a6 0,#0f4d48 45%,#141210 80%)}
+.cover b{font:400 26px/1.05 Anton,Impact,sans-serif}
+.cover small{font-size:13px;color:#d9d3ca}
+.tag{position:absolute;z-index:1;top:10px;left:10px;font-size:13px;font-weight:600;background:rgba(20,18,16,.8);color:#fff;padding:4px 9px;border-radius:6px}
+.card h4{margin:0;font-size:16px}
+.card .meta{margin:0;font-size:14px;color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 14px;border-radius:10px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--ink);color:var(--ink)}
+.btn.fb{background:#1877f2;border-color:#1877f2;color:#fff}
+.btn:hover,.btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.clients{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+.clients h3{margin:0 0 12px;font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{padding:10px 14px;border-radius:8px;background:var(--panel);border:1px solid var(--line);text-decoration:none;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.chips a:hover,.chips a:focus-visible{border-color:var(--red)}
+@media(max-width:700px){.clients{grid-template-columns:1fr}}
+@media(max-width:460px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid.wide{grid-template-columns:1fr}.cover b{font-size:20px}.btn{font-size:13px;padding:8px 10px}}
+</style>
+<section class="band" id="work"><div class="wrap">
+  <div class="whead">
+    <div><h2>Selected work</h2><p>Ads that ran on paid social and YouTube videos I edited for creators. Press play to watch here, or open the live ad in Meta's Ad Library.</p></div>
+    <div class="tabs" role="group" aria-label="Filter work">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="ai" aria-pressed="false">AI ads</button>
+      <button type="button" data-f="ugc" aria-pressed="false">UGC ads</button>
+      <button type="button" data-f="yt" aria-pressed="false">YouTube</button>
+    </div>
+  </div>
+  <div id="groups"></div>
+  <div class="clients">
+    <div><h3>YouTube channels I've edited for</h3><div class="chips" id="chans"></div></div>
+    <div><h3>Agencies and brands</h3><div class="chips" id="brands"></div></div>
+  </div>
+</div></section>
 
 <style>
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 64px}
@@ -214,13 +272,55 @@ footer{background:var(--suite);color:#7d776f;font-size:14px;padding:18px max(5vw
   </div>
   <div class="links">
     <a class="cta" style="margin:0;justify-content:space-between" href="https://app.remotehire.ph/freelancers/702921" target="_blank" rel="noopener">Hire me on RemoteHire.ph <span style="color:#fff">→</span></a>
-    <a href="https://app.remotehire.ph/freelancers/702921" target="_blank" rel="noopener">Full profile <span>app.remotehire.ph/freelancers/702921</span></a>
+    <a href="mailto:vanomanio1997@gmail.com">Email <span>vanomanio1997@gmail.com</span></a>
+    <a href="https://www.facebook.com/vanomanioactive" target="_blank" rel="noopener">Facebook, fastest reply <span>facebook.com/vanomanioactive</span></a>
+    <a href="https://drive.google.com/file/d/1M97s5ZRu0wKKYowIWUNPo183pbUj_ujc/view?usp=drive_link" target="_blank" rel="noopener">My resume <span>Google Drive ↗</span></a>
   </div>
 </div></section>
 <footer><div class="wrap">© 2026 Van Omanio · Video editor, Philippines</div></footer>
 
 <script>
 {
+/* ===== WORK: edit this list to add or change pieces =====
+   yt = YouTube video ID (the part after watch?v= or youtu.be/). Leave "" if none yet.
+   ad = Meta Ad Library ID (the number after ?id=). Leave "" if none.
+   link = a direct YouTube or website link to open instead of playing here. */
+const work=[
+ {key:"ai",title:"AI drama and animation ads",note:"Story-driven ads built with AI video, voice and music.",wide:false,items:[
+  {t:"Creative 1 · Hook 1",yt:"",ad:"2273893873154944"},
+  {t:"Creative 1 · Hook 3",yt:"",ad:"4511044702442701"},
+  {t:"Creative 2 · Hook 1",yt:"",ad:"2361518324661776"}]},
+ {key:"ugc",title:"UGC and direct-response ads",note:"Creator footage cut for the scroll, with hook variants for testing.",wide:false,items:[
+  {t:"Creative 1 · Hooks 1 and 2",yt:"",ad:"1472851708057845"},
+  {t:"Creative 1 · Hook 3",yt:"",ad:"2195707751367732"},
+  {t:"Creative 2",yt:"",ad:"1468781741854717"},
+  {t:"Creative 3",yt:"",ad:"895573236899224"},
+  {t:"Creative 3 · Variant",yt:"",ad:"1470636234988062"}]},
+ {key:"yt",title:"YouTube long-form",note:"Full edits for creator channels.",wide:true,items:[
+  {t:"Dumb Facts videos are making $10k+/month, so copy them with AI",yt:"AKt_vCIf4Xc",link:"https://www.youtube.com/watch?v=AKt_vCIf4Xc",len:"9:53"},
+  {t:"VSL for Marketing Nerd VIP training",yt:"",link:"https://growjamiethemarketingnerd.com/viptraining-accepted/",len:"VSL"}]}
+];
+const chans=[["Julian Sage","https://www.youtube.com/@juliansage"],["Marketing Nerd Show","https://www.youtube.com/@JamieDoer"],["gellydog","https://www.youtube.com/@gellydog"],["Pod-Media","https://www.youtube.com/@pod-mediaYT"],["Taking Action Online","https://www.youtube.com/@takingactiononline"]];
+const brands=[["Valher Media","https://valhermedia.com/"],["Luvain","https://luvain.it/"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const label={ai:"AI ad",ugc:"UGC ad",yt:"YouTube"};
+const card=(g,it)=>{
+ const yt=it.yt&&/^[\w-]{6,20}$/.test(it.yt)?it.yt:"";
+ const open=!yt||it.link?`<a class="btn" href="${esc(it.link||'')}" target="_blank" rel="noopener">${it.link&&/youtu/.test(it.link)?'Watch on YouTube ↗':'Open ↗'}</a>`:"";
+ const media=yt&&!g.wide?`<img loading="lazy" alt="" src="https://i.ytimg.com/vi/${yt}/hqdefault.jpg"><button class="play" type="button" data-yt="${yt}" aria-label="Play ${esc(it.t)}"><span></span></button>`
+  :yt?`<a href="${esc(it.link||'https://www.youtube.com/watch?v='+yt)}" target="_blank" rel="noopener" aria-label="Watch ${esc(it.t)} on YouTube"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${yt}/hqdefault.jpg"><span class="play"><span></span></span></a>`
+  :`<div class="cover ${g.key}"><b>${esc(it.t)}</b><small>${esc(g.title)}</small></div>`;
+ const btns=[it.ad?`<a class="btn fb" href="https://www.facebook.com/ads/library/?id=${encodeURIComponent(it.ad)}" target="_blank" rel="noopener">View in Ad Library ↗</a>`:"",it.link?open:""].join("");
+ return `<div class="card"><div class="frame"><span class="tag">${it.len?esc(it.len):label[g.key]}</span>${media}</div><h4>${esc(it.t)}</h4>${btns?`<div class="btns">${btns}</div>`:""}</div>`;
+};
+const groupsEl=document.getElementById('groups');
+groupsEl.innerHTML=work.map(g=>`<div class="grp" data-k="${g.key}"><h3>${esc(g.title)}</h3><p>${esc(g.note)}</p><div class="grid${g.wide?' wide':''}">${g.items.map(it=>card(g,it)).join('')}</div></div>`).join('');
+groupsEl.addEventListener('click',e=>{const b=e.target.closest('button.play');if(!b)return;const f=b.parentElement;f.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0&playsinline=1" title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;});
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;document.querySelectorAll('.grp').forEach(g=>g.hidden=f!=='all'&&g.dataset.k!==f);}));
+const chip=([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`;
+document.getElementById('chans').innerHTML=chans.map(chip).join('');
+document.getElementById('brands').innerHTML=brands.map(chip).join('');
+
 const skills=[["Short-form video editing",6.9],["AI video generation",2.9],["AI voice generation",2.9],["AI content editing",2.9],["AI image generation",2.9],["AI avatar and presenter videos",2.9],["UGC video production",2.7]];
 const max=7;
 document.getElementById('skl').innerHTML=skills.map(([n,y])=>`<div class="row"><b>${n}</b><div class="bar"><i style="width:${(y/max*100).toFixed(1)}%"></i></div><span class="yr">${y} yrs</span></div>`).join('');
