@@ -91,6 +91,14 @@ window.SITE = {
     {cat:"shorts", title:"Master copywriting with a strategic approach",  by:"Marketing Nerd Show", youtube:"https://youtu.be/JE7wbU-4mao"}
   ],
 
+  /* Client reviews. Copy them word for word, only with the client's OK.
+     highlight = a short part of the quote to underline (must match the text exactly). */
+  TESTIMONIALS: [
+    {name:"Philip", role:"Client · worked together for 5 months", source:"Review on OnlineJobs.ph", date:"April 2026",
+     quote:"I worked with Van for 5 months and it was a great experience. He understands the requirements well, goes above the standard tasks to please and is very helpful. I would hire him again 100%.\n\nHis editing skills have grown a lot and he's able to understand how animations fit with the story and intent of the content he's editing, which is rare.",
+     highlight:"understand how animations fit with the story and intent of the content he's editing, which is rare"}
+  ],
+
   /* Hook lab: sets of the same ad with different openings or presenters */
   HOOK_LAB: [
     {name:"UGC ad · 3 hooks", color:"#19b3a6", hooks:[

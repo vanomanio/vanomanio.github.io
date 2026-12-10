@@ -60,7 +60,7 @@ a{color:inherit}
   <div class="wrap">
     <a class="logo" href="#top"><span class="rec"></span>Van Omanio</a>
     <span class="tc" id="tc" aria-hidden="true">00:00:00:00</span>
-    <nav aria-label="Sections"><a href="#hooks">Hook lab</a><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
+    <nav aria-label="Sections"><a href="#hooks">Hook lab</a><a href="#work">Work</a><a href="#reviews">Reviews</a><a href="#process">Process</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
     <a class="btn red sm" href="#contact">Send a brief</a>
   </div>
   <div class="ph" id="ph"></div>
@@ -231,6 +231,28 @@ a{color:inherit}
     <div class="tabs" id="tabs" role="group" aria-label="Filter work"></div>
   </div>
   <div id="groups"></div>
+</div></section>
+
+<style>
+#reviews{background:var(--red);color:#fff}
+#reviews h2{color:#fff}
+.rv{display:grid;gap:22px;margin-top:36px}
+.rq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15em);gap:24px 56px;align-items:end;background:#141210;color:var(--ink);border-radius:22px;padding:clamp(22px,4vw,48px);position:relative}
+.rq::before{content:"“";display:block;height:.42em;margin-bottom:6px;font:400 clamp(90px,10vw,130px)/.9 Anton,Impact,sans-serif;color:var(--red);grid-column:1/-1}
+.rq blockquote{margin:0;position:relative}
+.rq blockquote p{margin:0 0 16px;font-size:clamp(18px,2vw,24px);line-height:1.5;font-weight:500;max-width:46em}
+.rq blockquote p:last-child{margin:0}
+.rq mark{background:none;color:#fff;font-weight:700;box-shadow:inset 0 -.38em 0 rgba(255,59,47,.6)}
+.who{display:flex;align-items:center;gap:14px}
+.who i{flex:none;width:52px;height:52px;border-radius:50%;background:var(--red);display:grid;place-items:center;font:400 24px Anton,Impact,sans-serif;font-style:normal;color:#fff}
+.who b{display:block;font-size:17px}
+.who span{display:block;color:var(--soft);font-size:14px}
+.stars{color:var(--yel);letter-spacing:2px;font-size:15px}
+@media(max-width:760px){.rq{grid-template-columns:1fr}}
+</style>
+<section class="band" id="reviews" hidden><div class="wrap">
+  <h2>What clients say</h2>
+  <div class="rv" id="rv"></div>
 </div></section>
 
 <style>
@@ -421,7 +443,7 @@ dialog.v .vbox{aspect-ratio:9/16;max-height:82vh;margin-inline:auto}
 <div id="cur" aria-hidden="true">Play</div>
 <dialog id="dlg" aria-label="Video player"><button class="vx" id="vx" aria-label="Close video">×</button><div class="vbox" id="vbox"></div><div class="vfoot"><b id="vt"></b><a id="vl" target="_blank" rel="noopener">Not playing? Watch on YouTube ↗</a></div></dialog>
 
-<script src="content.js?v=3"></script>
+<script src="content.js?v=4"></script>
 <script>
 {
 /* ================= Videos live in content.js; edit them there =================
@@ -523,6 +545,13 @@ $('groups').addEventListener('click',e=>{const m=e.target.closest('button.all');
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  $('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
  document.querySelectorAll('.grp').forEach(g=>g.hidden=b.dataset.f!=='all'&&g.dataset.k!==b.dataset.f)});
+
+
+/* reviews */
+const revs=SITE.TESTIMONIALS||[];
+if(revs.length){$('reviews').hidden=false;
+ $('rv').innerHTML=revs.map(r=>{const paras=String(r.quote||'').split(/\n\s*\n/).map(p=>{let h=esc(p.trim());const hl=r.highlight&&esc(r.highlight);if(hl&&h.includes(hl))h=h.replace(hl,`<mark>${hl}</mark>`);return `<p>${h}</p>`}).join('');
+  return `<figure class="rq" style="margin:0"><blockquote>${paras}</blockquote><figcaption class="who"><i aria-hidden="true">${esc((r.name||'?')[0])}</i><div><b>${esc(r.name)}</b><span>${esc(r.role||'')}</span><span>${esc([r.source,r.date].filter(Boolean).join(' · '))}</span></div></figcaption></figure>`}).join('')}
 
 /* process timeline */
 const clips=[...document.querySelectorAll('.clip')];
