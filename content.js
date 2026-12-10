@@ -80,7 +80,7 @@ window.SITE = {
     {cat:"yt", title:"Stop Watching “Make Money Online” Videos, Start Doing This", by:"Taking Action Online", youtube:"https://youtu.be/XML_6zmEHV4", openOnYouTube:true},
     {cat:"yt", title:"I Kept Falling For Shiny Objects But Then I Learned The Truth", by:"Taking Action Online", youtube:"https://youtu.be/iMDuyLhLfhk", openOnYouTube:true},
     {cat:"yt", title:"This Is Why Internet Gurus Will Always Win", by:"Taking Action Online", youtube:"https://youtu.be/zVpegQVREr8", openOnYouTube:true},
-    {cat:"yt", title:"VSL for Marketing Nerd VIP training", by:"Marketing Nerd Show", link:"https://growjamiethemarketingnerd.com/viptraining-accepted/"},
+    {cat:"yt", title:"VSL for Marketing Nerd VIP training", by:"Marketing Nerd Show", youtube:"https://www.youtube.com/watch?v=GFId-wE2r3s", openOnYouTube:true},
 
     /* ---------- Shorts ---------- */
     {cat:"shorts", title:"Heaven or Hell?",                               by:"gellydog",            youtube:"https://youtu.be/sHdKseqpgak"},

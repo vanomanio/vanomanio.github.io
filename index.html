@@ -375,7 +375,7 @@ input:focus,textarea:focus{outline:2px solid var(--red);outline-offset:1px}
 </style>
 <section class="band" id="contact"><div class="wrap">
   <h2>Let's cut your next winning ad</h2>
-  <p class="lead">Pick what fits, and the brief writes itself. Send it by email or Facebook, whichever you prefer.</p>
+  <p class="lead">Pick what fits, and the brief writes itself. Send it by Gmail, any email app or Facebook, whichever you prefer.</p>
   <div class="ct">
     <form class="form" id="brief" novalidate>
       <div class="q"><p>I'm a…</p><div class="chips" data-q="who" data-one="1"><button type="button">DTC brand</button><button type="button">Agency</button><button type="button">YouTube creator</button><button type="button">Coach or info product</button><button type="button">Other</button></div></div>
@@ -386,11 +386,12 @@ input:focus,textarea:focus{outline:2px solid var(--red);outline-offset:1px}
       <textarea id="msg"></textarea>
       <div class="out" id="out" aria-live="polite"></div>
       <div class="send">
-        <a class="btn red" id="mail" href="mailto:vanomanio1997@gmail.com">Email this brief</a>
+        <a class="btn red" id="gmail" href="https://mail.google.com/mail/?view=cm&amp;to=vanomanio1997@gmail.com" target="_blank" rel="noopener">Send with Gmail</a>
+        <a class="btn" id="mail" href="mailto:vanomanio1997@gmail.com">Other email app</a>
         <button class="btn" type="button" id="copy">Copy brief</button>
         <a class="btn fb" href="https://www.facebook.com/vanomanioactive" target="_blank" rel="noopener">Open Facebook</a>
       </div>
-      <p class="note">Nothing is sent from this page. "Email this brief" opens your email app with the brief filled in. For Facebook, copy the brief and paste it into a message.</p>
+      <p class="note">Nothing is sent from this page. "Send with Gmail" opens a new Gmail message to me with your brief already filled in, so you just press Send. "Other email app" does the same in Outlook, Apple Mail or your default app. For Facebook, copy the brief and paste it into a message.</p>
     </form>
     <div class="side">
       <a class="lk" href="https://app.remotehire.ph/freelancers/702921" target="_blank" rel="noopener" style="background:var(--red);border-color:var(--red);color:#fff">Hire me on RemoteHire.ph <span style="color:#fff">→</span></a>
@@ -557,7 +558,9 @@ function brief(){
  if(msg)lines.push("",msg);
  lines.push("","Found you through your portfolio.");
  const text=lines.join("\n");$('out').textContent=text;
- $('mail').href=`mailto:vanomanio1997@gmail.com?subject=${encodeURIComponent('Video editing brief'+(co?' · '+co:''))}&body=${encodeURIComponent(text)}`;
+ const subj='Video editing brief'+(co?' · '+co:'');
+ $('mail').href=`mailto:vanomanio1997@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(text)}`;
+ $('gmail').href=`https://mail.google.com/mail/?view=cm&fs=1&to=vanomanio1997@gmail.com&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(text)}`;
  return text;
 }
 ['nm','co','msg'].forEach(i=>$(i).addEventListener('input',brief));
