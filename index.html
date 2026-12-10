@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Van Omanio portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a DTC video editor who cuts UGC ads, short-form VSLs, story ads and AI-generated visuals. The first screen looks like a video editing timeline with clip tracks, captions, voiceover and music lanes and a moving playhead. Sections cover about, formats, skills, toolkit, workflow and contact. Also known as a freelancer portfolio, video editor resume site or creative CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident editor's personal site, punchy like a good ad
+   IDEA the editing timeline in Premiere: tracks, clips, captions, a playhead
+   PICTURE a full-width timeline of an ad being cut, labelled hook to CTA
+   COLOUR record red #ff3b2f dominant, ink #141210, clip teal / yellow / violet
+   TYPE Anton for the name and titles, Inter for text
+   LAYOUT name across the top, timeline full width beneath; stacks on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0e0c);--ink:light-dark(#141210,#f4f1ec);--soft:light-dark(#5b5650,#b3ada5);--line:light-dark(#e6e1da,#2a2723);--panel:light-dark(#f6f3ee,#1a1815);--red:#ff3b2f;--teal:#19b3a6;--yel:#f5c400;--vio:#7a5cff;--suite:#141210}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,5vw,52px)}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--suite);color:#f4f1ec;padding:12px max(5vw,16px);border-bottom:1px solid #2a2723}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
+.rec{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 30%,transparent);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.35}}
+nav ul{display:flex;gap:4px 18px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;color:#cfc9c0;font-size:15px;padding:8px 0;display:inline-block}
+nav ul a:hover,nav ul a:focus-visible{color:#fff}
+@media(max-width:600px){nav ul{margin:0;gap:4px 14px}nav ul a{font-size:14px}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><span class="rec"></span>Van Omanio</a>
+  <ul><li><a href="#about">About</a></li><li><a href="#formats">What I make</a></li><li><a href="#skills">Skills</a></li><li><a href="#workflow">Workflow</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></nav>
+
+<style>
+.hero{background:var(--suite);color:#f4f1ec;padding-top:clamp(36px,5vw,72px);padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(64px,11vw,148px);color:#fff}
+.hero h1 span{display:block;color:var(--red)}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:#d9d3ca;margin:0 0 14px;max-width:34em}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.facts b{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #3a3530;border-radius:999px;font-weight:500;font-size:15px;white-space:nowrap}
+.facts b i{width:8px;height:8px;border-radius:50%;background:#2ecc71}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:10px;min-height:48px}
+.cta:hover,.cta:focus-visible{background:#e62e22;outline:2px solid #fff;outline-offset:2px}
+@media(max-width:820px){.hero .top{grid-template-columns:1fr}}
+/* timeline */
+.tl{margin-top:clamp(28px,4vw,48px);background:#1c1a17;border:1px solid #2c2925;border-bottom:0;border-radius:14px 14px 0 0;overflow:hidden}
+.tl-bar{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;font-size:13px;color:#a8a198;border-bottom:1px solid #2c2925;flex-wrap:wrap}
+.tl-bar b{color:#f4f1ec;font-weight:600}
+.tc{font-variant-numeric:tabular-nums;color:var(--red);font-weight:700}
+.tracks{position:relative;padding:8px 0 16px}
+.ruler{display:grid;grid-template-columns:repeat(6,1fr);margin-left:64px;margin-right:16px;font-size:13px;color:#7d776f;border-bottom:1px solid #2c2925;padding-bottom:4px;font-variant-numeric:tabular-nums}
+.trk{display:grid;grid-template-columns:64px 1fr;align-items:center;padding-right:16px;height:46px}
+.trk>span{font-size:13px;color:#8d867d;padding-left:16px;font-weight:600}
+.lane{position:relative;height:34px}
+.clip{position:absolute;top:0;bottom:0;border-radius:6px;padding:0 10px;display:flex;align-items:center;font-size:13px;font-weight:600;color:#141210;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid rgba(0,0,0,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.v{background:var(--teal)}.v2{background:#6fd6cc}.c{background:var(--yel)}.a{background:var(--vio);color:#fff}.m{background:#3a3530;color:#d9d3ca}
+.wave{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 2px,transparent 2px 5px)}
+.ph{position:absolute;top:0;bottom:0;left:64px;width:2px;background:var(--red);animation:play 9s linear infinite;pointer-events:none}
+.ph::before{content:"";position:absolute;top:0;left:-6px;border:7px solid transparent;border-top:9px solid var(--red)}
+@keyframes play{from{left:64px}to{left:calc(100% - 16px)}}
+@media(max-width:600px){.ruler{margin-left:44px}.trk{grid-template-columns:44px 1fr}.trk>span{padding-left:10px}.clip{font-size:12px;padding:0 6px}.ruler span:nth-child(even){visibility:hidden}}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Van Omanio<span>Video editor</span></h1>
+    </div>
+    <div>
+      <p>I cut DTC ads and YouTube content that hold attention: UGC, short-form VSLs, drama and story ads, and stylised AI visuals. 6+ years editing, based in the Philippines.</p>
+      <div class="facts"><b><i></i>Open to work</b><b>Full time · 40 h/week</b><b>Paid social + YouTube</b></div>
+      <a class="cta" href="#contact">Hire me →</a>
+    </div>
+  </div>
+  <div class="tl" aria-label="Illustration of an ad being edited on a timeline">
+    <div class="tl-bar"><span><b>UGC_ad_v3_hook-test</b> · 9:16 · 30 fps</span><span class="tc" id="tc">00:00:00:00</span></div>
+    <div class="tracks">
+      <div class="ruler"><span>0s</span><span>5s</span><span>10s</span><span>15s</span><span>20s</span><span>25s</span></div>
+      <div class="trk"><span>V2</span><div class="lane"><div class="clip v2" style="left:0;width:12%">Hook</div><div class="clip v2" style="left:44%;width:16%">AI b-roll</div><div class="clip v2" style="left:80%;width:20%">Product</div></div></div>
+      <div class="trk"><span>V1</span><div class="lane"><div class="clip v" style="left:0;width:30%">UGC talking head</div><div class="clip v" style="left:30.5%;width:27%">Problem → demo</div><div class="clip v" style="left:58%;width:42%">Proof + CTA</div></div></div>
+      <div class="trk"><span>CC</span><div class="lane"><div class="clip c" style="left:0;width:9%">STOP</div><div class="clip c" style="left:10%;width:18%">scrolling if…</div><div class="clip c" style="left:29%;width:24%">clean captions</div><div class="clip c" style="left:54%;width:22%">on every beat</div><div class="clip c" style="left:77%;width:23%">Shop now</div></div></div>
+      <div class="trk"><span>A1</span><div class="lane"><div class="clip a wave" style="left:0;width:58%">VO · ElevenLabs</div><div class="clip a wave" style="left:59%;width:41%">VO tag</div></div></div>
+      <div class="trk"><span>A2</span><div class="lane"><div class="clip m wave" style="left:0;width:100%">Music bed · Suno</div></div></div>
+      <div class="ph" id="ph"></div>
+    </div>
+  </div>
+</div></header>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 64px}
+.about p{font-size:17px;margin:0 0 16px;max-width:62ch}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:16px;margin-top:28px}
+.nums div{border-top:3px solid var(--red);padding-top:10px}
+.nums b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(40px,5vw,56px);line-height:1}
+.nums span{color:var(--soft);font-size:15px}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+</style>
+<section class="band" id="about"><div class="wrap about">
+  <h2>Pacing, hooks and no weird AI hands</h2>
+  <div>
+    <p>I'm Van, a video editor from the Philippines with over six years of professional experience: more than four years editing YouTube content and two-plus years on direct-response ads and B2B creatives.</p>
+    <p>I care about pacing, clear story hooks, clean captions, and catching odd AI details before anything goes out. I use agentic workflows with Claude and Claude Code to move faster on variations and prep, so teams get consistent edits and quick turnaround without losing the craft.</p>
+    <p>Reliable, communicative and easy to work with.</p>
+    <div class="nums">
+      <div><b>6+</b><span>years editing professionally</span></div>
+      <div><b>4+</b><span>years on YouTube content</span></div>
+      <div><b>2+</b><span>years on DTC ads and B2B creatives</span></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#formats{background:var(--red);color:#fff}
+#formats h2{color:#fff;margin-bottom:28px}
+.fmts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.fm{display:flex;flex-direction:column;gap:12px}
+.phone{aspect-ratio:9/16;border-radius:18px;background:#141210;border:5px solid #141210;position:relative;overflow:hidden;box-shadow:0 10px 0 rgba(0,0,0,.18)}
+.phone.wide{aspect-ratio:16/10}
+.scr{position:absolute;inset:0}
+.cap{position:absolute;left:8%;right:8%;bottom:16%;text-align:center;font:800 clamp(12px,1.2vw,15px)/1.2 Inter,sans-serif;color:#fff;text-shadow:0 2px 0 #000}
+.cap em{font-style:normal;background:var(--yel);color:#141210;padding:0 4px;border-radius:3px}
+.fm h3{margin:0;font-size:18px}
+.fm p{margin:0;font-size:15px;color:#ffe3df}
+@media(max-width:1000px){.fmts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.fmts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.note{font-size:13px;color:#ffe3df;margin-top:22px}
+</style>
+<section class="band" id="formats"><div class="wrap">
+  <h2>What I make</h2>
+  <div class="fmts">
+    <div class="fm"><div class="phone"><div class="scr" style="background:linear-gradient(160deg,#f2c6a6,#b77a58)"><svg viewBox="0 0 90 160" width="100%" height="100%" preserveAspectRatio="xMidYMax slice"><circle cx="45" cy="62" r="17" fill="#6b3f2a"/><rect x="22" y="82" width="46" height="80" rx="20" fill="#2a2a33"/><circle cx="45" cy="64" r="13" fill="#e8b08c"/></svg></div><div class="cap">this <em>actually</em> worked</div></div><h3>UGC ads</h3><p>Creator footage cut into hooks that stop the scroll, with captions on every beat.</p></div>
+    <div class="fm"><div class="phone"><div class="scr" style="background:linear-gradient(180deg,#141210,#3a2d6b)"><svg viewBox="0 0 90 160" width="100%" height="100%"><rect x="14" y="34" width="62" height="40" rx="6" fill="#7a5cff"/><rect x="14" y="80" width="40" height="6" rx="3" fill="#fff"/><rect x="14" y="92" width="52" height="6" rx="3" fill="#fff" opacity=".6"/></svg></div><div class="cap">3 reasons <em>why</em></div></div><h3>Short-form VSLs</h3><p>Tight sales stories that move from problem to proof to offer in under a minute.</p></div>
+    <div class="fm"><div class="phone"><div class="scr" style="background:linear-gradient(180deg,#0c1a2a,#1d3c5a)"><svg viewBox="0 0 90 160" width="100%" height="100%" preserveAspectRatio="xMidYMax slice"><circle cx="66" cy="30" r="10" fill="#f4f1ec" opacity=".85"/><rect x="18" y="96" width="16" height="64" rx="8" fill="#0a0a0a"/><circle cx="26" cy="88" r="9" fill="#0a0a0a"/><rect x="54" y="100" width="16" height="60" rx="8" fill="#0a0a0a"/><circle cx="62" cy="92" r="9" fill="#0a0a0a"/></svg></div><div class="cap">she <em>never</em> told him</div></div><h3>Drama and story ads</h3><p>Scripted scenes and cliffhangers that make people watch to the end.</p></div>
+    <div class="fm"><div class="phone"><div class="scr" style="background:radial-gradient(circle at 50% 40%,#ffd36b,#ff3b2f 55%,#5a0d14)"><svg viewBox="0 0 90 160" width="100%" height="100%"><g fill="#fff" opacity=".9"><circle cx="45" cy="64" r="20" fill="none" stroke="#fff" stroke-width="3"/><circle cx="45" cy="64" r="6"/><rect x="43" y="30" width="4" height="10"/><rect x="43" y="88" width="4" height="10"/></g></svg></div><div class="cap">made with <em>AI</em></div></div><h3>Stylised AI visuals</h3><p>Higgsfield, Kling, Seedance and Nano Banana shots, checked frame by frame.</p></div>
+    <div class="fm"><div class="phone"><div class="scr" style="background:linear-gradient(180deg,#f4f1ec,#d9d3ca)"><svg viewBox="0 0 90 160" width="100%" height="100%"><rect x="8" y="40" width="74" height="42" rx="5" fill="#141210"/><path d="M40 52 L54 61 L40 70Z" fill="#ff3b2f"/><rect x="8" y="90" width="60" height="6" rx="3" fill="#141210"/><rect x="8" y="102" width="40" height="5" rx="2.5" fill="#5b5650"/><rect x="8" y="118" width="74" height="22" rx="4" fill="#141210" opacity=".15"/></svg></div></div><h3>YouTube content</h3><p>Long-form and Shorts with retention-minded pacing, built over four-plus years.</p></div>
+  </div>
+  <p class="note">Frames above are illustrations of each format, not client work.</p>
+</div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px 64px;margin-top:28px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row b{font-weight:600}
+.bar{height:14px;background:var(--panel);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:4px}
+.row:first-child .bar i{background:var(--red)}
+.yr{font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap;font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-content:start}
+.tools span{padding:9px 14px;border-radius:8px;background:var(--panel);border:1px solid var(--line);font-weight:500;font-size:15px}
+.sk h3{margin:0 0 6px;font-size:18px}
+.sk .sub{color:var(--soft);font-size:15px;margin:0 0 10px}
+@media(max-width:820px){.sk{grid-template-columns:1fr}}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) auto}.row .bar{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="band" id="skills"><div class="wrap">
+  <h2>Skills and toolkit</h2>
+  <div class="sk">
+    <div><h3>Skills</h3><p class="sub">Bar length shows years of hands-on experience.</p><div id="skl"></div></div>
+    <div><h3>Tools I use</h3><p class="sub">Editing, motion, AI video, voice and music.</p><div class="tools" id="tools"></div></div>
+  </div>
+</div></section>
+
+<style>
+#workflow{background:var(--panel)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:32px;counter-reset:s}
+.st{padding:18px 18px 18px 0;border-top:4px solid var(--ink);position:relative}
+.st::before{content:"";position:absolute;top:-10px;left:0;width:16px;height:16px;border-radius:50%;background:var(--red);border:3px solid var(--panel)}
+.st h3{margin:8px 0 6px;font-size:18px}
+.st p{margin:0;color:var(--soft);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:1fr}.st{border-top:0;border-left:4px solid var(--ink);padding:4px 0 22px 22px}.st::before{top:4px;left:-10px}}
+</style>
+<section class="band" id="workflow"><div class="wrap">
+  <h2>How I work</h2>
+  <div class="steps">
+    <div class="st"><h3>Brief and hook</h3><p>Pin down the angle, audience and the first three seconds before touching the timeline.</p></div>
+    <div class="st"><h3>Cut for pace</h3><p>Rough cut in Premiere Pro or CapCut, trimming every pause that doesn't earn its place.</p></div>
+    <div class="st"><h3>Generate and polish</h3><p>AI shots, voice and music where they help; motion and cleanup in After Effects.</p></div>
+    <div class="st"><h3>QA the details</h3><p>Captions checked word by word, AI frames checked for odd hands, text and artefacts.</p></div>
+    <div class="st"><h3>Ship variations</h3><p>Agentic workflows spin up hook and length variants fast so you can test more.</p></div>
+  </div>
+</div></section>
+
+<style>
+#contact{background:var(--suite);color:#f4f1ec}
+.ct{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 64px;align-items:center}
+#contact h2{color:#fff;font-size:clamp(44px,7vw,88px)}
+#contact p{color:#d9d3ca;font-size:17px;max-width:36em}
+.links{display:flex;flex-direction:column;gap:12px}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border:1px solid #3a3530;border-radius:12px;text-decoration:none;font-weight:600;min-height:56px}
+.links a:hover,.links a:focus-visible{border-color:var(--red);background:#1f1c19}
+.links a span{color:#a8a198;font-weight:400;font-size:14px;overflow-wrap:anywhere;text-align:right}
+footer{background:var(--suite);color:#7d776f;font-size:14px;padding:18px max(5vw,16px);border-top:1px solid #2a2723}
+@media(max-width:760px){.ct{grid-template-columns:1fr}}
+</style>
+<section class="band" id="contact"><div class="wrap ct">
+  <div>
+    <h2>Let's cut your next winner</h2>
+    <p>Available full time, 40 hours a week, for brands and agencies that need consistent ad creative and YouTube edits with fast turnaround.</p>
+  </div>
+  <div class="links">
+    <a class="cta" style="margin:0;justify-content:space-between" href="https://app.remotehire.ph/freelancers/702921" target="_blank" rel="noopener">Hire me on RemoteHire.ph <span style="color:#fff">→</span></a>
+    <a href="https://app.remotehire.ph/freelancers/702921" target="_blank" rel="noopener">Full profile <span>app.remotehire.ph/freelancers/702921</span></a>
+  </div>
+</div></section>
+<footer><div class="wrap">© 2026 Van Omanio · Video editor, Philippines</div></footer>
+
+<script>
+{
+const skills=[["Short-form video editing",6.9],["AI video generation",2.9],["AI voice generation",2.9],["AI content editing",2.9],["AI image generation",2.9],["AI avatar and presenter videos",2.9],["UGC video production",2.7]];
+const max=7;
+document.getElementById('skl').innerHTML=skills.map(([n,y])=>`<div class="row"><b>${n}</b><div class="bar"><i style="width:${(y/max*100).toFixed(1)}%"></i></div><span class="yr">${y} yrs</span></div>`).join('');
+const tools=["Adobe Premiere Pro","Adobe After Effects","CapCut","YouTube Studio","Higgsfield","Kling","Seedance","Nano Banana","Leonardo AI","ElevenLabs","Suno","Claude","Claude Code","ChatGPT","Gemini"];
+document.getElementById('tools').innerHTML=tools.map(t=>`<span>${t}</span>`).join('');
+const tc=document.getElementById('tc');const t0=performance.now();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pad=n=>String(n).padStart(2,'0');
+function tick(now){const s=((now-t0)/9000%1)*30;const f=Math.floor((s%1)*30);tc.textContent=`00:00:${pad(Math.floor(s))}:${pad(f)}`;requestAnimationFrame(tick)}
+if(!reduce)requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
