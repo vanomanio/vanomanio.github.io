@@ -25,7 +25,7 @@ window.SITE = {
 
   /* Sections, in the order they appear. key = the cat used below. */
   CATEGORIES: [
-    {key:"ai",     label:"AI drama",       title:"AI drama and animation ads", note:"Story-driven ads built with AI video, voice and music.", color:"#7a5cff"},
+    {key:"ai",     label:"AI drama",       title:"AI drama and animation ads", note:"Story-driven and claymation-style ads built with AI video, voice and music.", color:"#7a5cff"},
     {key:"ugc",    label:"UGC",            title:"UGC and direct-response ads", note:"Creator footage cut for the scroll, with hook variants for testing.", color:"#19b3a6"},
     {key:"app",    label:"App ads",        title:"AppLovin app ads", note:"Fast, native-feeling health app ads with a new hook for every angle.", color:"#f5c400"},
     {key:"lead",   label:"Lead-gen", title:"AI avatar and lead-gen ads", note:"Finance and B2B lead-gen ads for brokers and investors, many with AI presenters.", color:"#6fd6cc"},
@@ -35,6 +35,9 @@ window.SITE = {
 
   VIDEOS: [
     /* ---------- AI drama ---------- */
+    {cat:"ai", title:"Claymation ad · Text hook 1", youtube:"https://youtu.be/l5C4AjtDBFw"},
+    {cat:"ai", title:"Claymation ad · Text hook 2", youtube:"https://youtu.be/Y-B6mFU_sV8"},
+    {cat:"ai", title:"Claymation ad · Text hook 3", youtube:"https://youtu.be/V2HRTLy10YA"},
     {cat:"ai", title:"Luvain VSL · Elena Rocco “Memoria”", youtube:"https://youtu.be/lgllBFt4Oag", adLibrary:"https://www.facebook.com/ads/library/?id=4511044702442701"},
     {cat:"ai", title:"Luvain VSL · Carla, Hook A",          youtube:"https://youtu.be/Lsn3Icvn14U", adLibrary:"https://www.facebook.com/ads/library/?id=2273893873154944"},
 
@@ -102,6 +105,10 @@ window.SITE = {
 
   /* Hook lab: sets of the same ad with different openings or presenters */
   HOOK_LAB: [
+    {name:"Claymation ad · 3 text hooks", color:"#ff3b2f", hooks:[
+      {title:"Hook 1", note:"Same ad, text hook A", youtube:"https://youtu.be/l5C4AjtDBFw"},
+      {title:"Hook 2", note:"Same ad, text hook B", youtube:"https://youtu.be/Y-B6mFU_sV8"},
+      {title:"Hook 3", note:"Same ad, text hook C", youtube:"https://youtu.be/V2HRTLy10YA"}]},
     {name:"UGC ad · 3 hooks", color:"#19b3a6", hooks:[
       {title:"Hook 1", note:"Same body, opening A", youtube:"https://youtu.be/ABIrofijWwY", adLibrary:"https://www.facebook.com/ads/library/?id=1472851708057845"},
       {title:"Hook 2", note:"Same body, opening B", youtube:"https://youtu.be/cML3pCaqBOg", adLibrary:"https://www.facebook.com/ads/library/?id=1472851708057845"},
